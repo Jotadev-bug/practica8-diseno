@@ -1,1 +1,35 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Práctica 8 · Tema 9</title><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Inter,Segoe UI,system-ui,sans-serif;background:#101915;color:#fff}.header{text-align:center;padding:42px 20px 24px}.header h1{margin:0;font-size:clamp(28px,5vw,54px)}.header p{color:#b9cbc4;margin:10px 0}.grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:14px;height:calc(100vh - 180px);min-height:500px;padding:14px}.card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;text-decoration:none;color:#fff;border-radius:22px;overflow:hidden;padding:28px;isolation:isolate}.card:before{content:"";position:absolute;inset:0;z-index:-2}.card:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.72))}.js-elements:before{background:linear-gradient(135deg,#ff6b4a,#bc2d55)}.jq-elements:before{background:linear-gradient(135deg,#087e8b,#0d3b66)}.js-benchmark:before{background:linear-gradient(135deg,#f5a623,#d95b43)}.jq-benchmark:before{background:linear-gradient(135deg,#7c4dff,#4a2fb7)}.card:hover:before{filter:saturate(1.2) brightness(1.08)}.card:hover{transform:translateY(-3px);transition:.25s}.tag{font-size:.78rem;text-transform:uppercase;letter-spacing:.14em;font-weight:900;opacity:.85}.card h2{font-size:clamp(22px,3vw,38px);margin:6px 0}.card p{margin:0;opacity:.86}@media(max-width:700px){.grid{grid-template-columns:1fr;height:auto}.card{min-height:230px}}</style></head><body><header class="header"><h1>Práctica 8 · Tema 9</h1><p>Jesús David Cosano</p></header><main class="grid"><a class="card js-elements" href="gestion-js/"><span class="tag">JavaScript</span><h2>Gestión de elementos</h2><p>Personaliza, añade y elimina animales</p></a><a class="card jq-elements" href="gestion-jquery/"><span class="tag">JQuery</span><h2>Gestión de elementos</h2><p>Versión interactiva con JQuery</p></a><a class="card js-benchmark" href="benchmark-js/"><span class="tag">JavaScript</span><h2>Human Benchmark</h2><p>Test de velocidad de reacción</p></a><a class="card jq-benchmark" href="benchmark-jquery/"><span class="tag">JQuery</span><h2>Human Benchmark</h2><p>Versión interactiva con JQuery</p></a></main></body></html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Práctica 8 · Tema 9</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial,sans-serif;background:#f2f2f2;color:#222}
+    header{text-align:center;padding:28px 16px}
+    h1{margin:0 0 8px;font-size:32px}
+    header p{margin:0;color:#666}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px;max-width:900px;margin:auto}
+    .card{min-height:220px;padding:22px;color:#fff;text-decoration:none;border-radius:8px;display:flex;flex-direction:column;justify-content:flex-end}
+    .card span{font-size:12px;text-transform:uppercase;font-weight:bold}
+    .card h2{margin:6px 0;font-size:24px}
+    .card p{margin:0}
+    .red{background:#b54a48}.blue{background:#40738f}.green{background:#5e8663}.violet{background:#76548d}
+    .card:hover{filter:brightness(.92)}
+    @media(max-width:600px){.grid{grid-template-columns:1fr}.card{min-height:160px}}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Práctica 8 · Tema 9</h1>
+    <p>Jesús David Cosano</p>
+  </header>
+  <main class="grid">
+    <a class="card red" href="gestion-js/"><span>JavaScript</span><h2>Gestión de elementos</h2><p>Animales</p></a>
+    <a class="card blue" href="gestion-jquery/"><span>jQuery</span><h2>Gestión de elementos</h2><p>Animales</p></a>
+    <a class="card green" href="benchmark-js/"><span>JavaScript</span><h2>Human Benchmark</h2><p>Test de reacción</p></a>
+    <a class="card violet" href="benchmark-jquery/"><span>jQuery</span><h2>Human Benchmark</h2><p>Test de reacción</p></a>
+  </main>
+</body>
+</html>
