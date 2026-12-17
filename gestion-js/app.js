@@ -1,1 +1,62 @@
-const animals=[{name:'Zorro',image:'../assets/img/fox.svg'},{name:'Oso',image:'../assets/img/bear.svg'},{name:'Panda',image:'../assets/img/panda.svg'},{name:'Gato',image:'../assets/img/cat.svg'},{name:'Koala',image:'../assets/img/koala.svg'},{name:'Conejo',image:'../assets/img/rabbit.svg'}];const initial=[0,1,2,3,4,5];let ids=0;const grid=document.getElementById('elements');function hexToRgb(hex){const n=parseInt(hex.slice(1),16);return [(n>>16)&255,(n>>8)&255,n&255]}function mix(a,b,amount){return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*amount).toString(16).padStart(2,'0')).join('')}function setTheme(hex){const rgb=hexToRgb(hex);const white=[255,255,255];document.documentElement.style.setProperty('--theme',hex);document.documentElement.style.setProperty('--theme-dark',mix(rgb,[0,0,0],.38));document.documentElement.style.setProperty('--theme-soft',mix(rgb,white,.82));document.documentElement.style.setProperty('--theme-pale',mix(rgb,white,.94))}function randomOther(index){let next=Math.floor(Math.random()*animals.length);while(next===index)next=Math.floor(Math.random()*animals.length);return next}function card(animalIndex){ids++;const card=document.createElement('article');card.className='animal-card';card.dataset.animal=animalIndex;card.innerHTML=`<img class="animal-image" src="${animals[animalIndex].image}" alt="${animals[animalIndex].name}"><div class="animal-name">${animals[animalIndex].name}</div><div class="card-actions"><button type="button" class="change">Cambiar</button><button type="button" class="delete">Borrar</button></div>`;return card}function renderInitial(){grid.innerHTML='';initial.forEach(i=>grid.appendChild(card(i)))}grid.addEventListener('click',e=>{const card=e.target.closest('.animal-card');if(!card)return;if(e.target.matches('.change')){let current=Number(card.dataset.animal);let next=randomOther(current);card.dataset.animal=next;card.querySelector('img').src=animals[next].image;card.querySelector('img').alt=animals[next].name;card.querySelector('.animal-name').textContent=animals[next].name}if(e.target.matches('.delete')){card.classList.add('removing');setTimeout(()=>card.remove(),220)}});document.getElementById('changeColor').addEventListener('click',()=>setTheme(document.getElementById('colorPicker').value));document.getElementById('colorPicker').addEventListener('input',e=>setTheme(e.target.value));document.getElementById('addAnimal').addEventListener('click',()=>grid.appendChild(card(Math.floor(Math.random()*animals.length))));document.getElementById('resetAnimals').addEventListener('click',renderInitial);renderInitial();
+const animals=[
+  {name:'Zorro',emoji:'🦊'},
+  {name:'Oso',emoji:'🐻'},
+  {name:'Panda',emoji:'🐼'},
+  {name:'Gato',emoji:'🐱'},
+  {name:'Koala',emoji:'🐨'},
+  {name:'Conejo',emoji:'🐰'}
+];
+
+const grid=document.getElementById('elements');
+
+function setTheme(color){
+  document.documentElement.style.setProperty('--theme',color);
+}
+
+function card(animalIndex){
+  const element=document.createElement('article');
+  element.className='animal-card';
+  element.dataset.animal=animalIndex;
+  element.innerHTML=`
+    <div class="animal-image">${animals[animalIndex].emoji}</div>
+    <div class="animal-name">${animals[animalIndex].name}</div>
+    <div class="card-actions">
+      <button type="button" class="change">Cambiar</button>
+      <button type="button" class="delete">Borrar</button>
+    </div>`;
+  return element;
+}
+
+function reset(){
+  grid.innerHTML='';
+  animals.forEach((animal,index)=>grid.appendChild(card(index)));
+}
+
+grid.addEventListener('click',event=>{
+  const element=event.target.closest('.animal-card');
+  if(!element)return;
+
+  if(event.target.matches('.change')){
+    const current=Number(element.dataset.animal);
+    let next=current;
+    while(next===current)next=Math.floor(Math.random()*animals.length);
+    element.dataset.animal=next;
+    element.querySelector('.animal-image').textContent=animals[next].emoji;
+    element.querySelector('.animal-name').textContent=animals[next].name;
+  }
+
+  if(event.target.matches('.delete'))element.remove();
+});
+
+document.getElementById('changeColor').addEventListener('click',()=>{
+  setTheme(document.getElementById('colorPicker').value);
+});
+
+document.getElementById('colorPicker').addEventListener('input',event=>setTheme(event.target.value));
+
+document.getElementById('addAnimal').addEventListener('click',()=>{
+  grid.appendChild(card(Math.floor(Math.random()*animals.length)));
+});
+
+document.getElementById('resetAnimals').addEventListener('click',reset);
+reset();
