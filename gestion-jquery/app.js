@@ -28,7 +28,6 @@ $(function(){
   }
 
   $('#changeColor').on('click',()=>setTheme($('#colorPicker').val()));
-  $('#colorPicker').on('input',function(){setTheme($(this).val())});
   $('#addAnimal').on('click',()=>$('#elements').append(card(Math.floor(Math.random()*animals.length))));
   $('#resetAnimals').on('click',reset);
 

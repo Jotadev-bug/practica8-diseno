@@ -1,12 +1,11 @@
 *{box-sizing:border-box}
-:root{--theme:#16856b}
-body{margin:0;font-family:Arial,sans-serif;background:#fff;color:#111}
+body{margin:0;font-family:Arial,sans-serif;background:var(--theme,#fff);color:#111}
 .page-header{display:flex;align-items:center;gap:16px;padding:14px 16px;border-bottom:1px solid #bbb;background:#f3f3f3}
 .page-header h1{font-size:22px;margin:0 0 4px}
 .page-header p{margin:0;color:#555}
 .back-button{display:inline-block;padding:8px 10px;border:1px solid #999;background:#fff;color:#111;text-decoration:none;border-radius:4px}
 .back-button:hover{background:#e8e8e8}
-form{padding:12px 16px;border-bottom:1px solid #ccc}
+form{padding:12px 16px;border-bottom:1px solid #ccc;background:#fff}
 input,button{margin:4px}
 input[type=color]{width:50px;height:32px;padding:2px}
 button{padding:7px 10px;border:1px solid #777;background:#eee;color:#111;cursor:pointer}

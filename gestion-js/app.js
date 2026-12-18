@@ -52,8 +52,6 @@ document.getElementById('changeColor').addEventListener('click',()=>{
   setTheme(document.getElementById('colorPicker').value);
 });
 
-document.getElementById('colorPicker').addEventListener('input',event=>setTheme(event.target.value));
-
 document.getElementById('addAnimal').addEventListener('click',()=>{
   grid.appendChild(card(Math.floor(Math.random()*animals.length)));
 });
